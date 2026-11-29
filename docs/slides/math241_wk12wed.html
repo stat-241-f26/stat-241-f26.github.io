@@ -9,7 +9,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.10.18">
 
-  <title>Stat 241 – R Packages: vignettes and dissemination</title>
+  <title>Stat 241 – R Packages: docs, vignettes and dissemination</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -207,8 +207,7 @@
 <p><img data-src="img/r-hex.jpg" style="width:90.0%"></p>
 </div><div class="column center" style="width:40%;">
 <p><br></p>
-<p><span class="custom-title">R Packages: vignettes + dissemination</span></p>
-<p><br> <br></p>
+<p><span class="custom-title">R Packages: docs, tests, vignettes, + dissemination</span></p>
 <p><span class="custom-subtitle">Grayson White</span></p>
 <p><span class="custom-subtitle">Stat 241 <br> Week 12 | Fall 2026</span></p>
 </div></div>
@@ -217,39 +216,565 @@
 <h2>Week’s Goals</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>Mon Lecture</strong></p>
+<p><strong>Today</strong></p>
 <ul>
 <li><code>R</code> package documentation and metadata</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<p><strong>Wed Lecture</strong></p>
-<ul>
-<li><p><code>R</code> package testing</p></li>
-<li><p><code>R</code> package dissemination:</p>
+<li><code>R</code> package testing</li>
+<li><code>R</code> package dissemination:
 <ul>
 <li>Vignettes, and</li>
 <li>package websites</li>
 </ul></li>
 </ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Wed Lecture</strong></p>
+<ul>
+<li>Wrap up any leftover topics, and</li>
+<li>project work time</li>
+</ul>
 </div></div>
 </section>
 <section class="slide level2">
 
-<h4 id="recap-our-package-pdxholes">Recap Ou<code>R</code> Package: <code>pdxHoles</code></h4>
+<h3 id="r-packages"><code>R</code> Packages</h3>
+<p><strong>Recap</strong>:</p>
 <ul>
-<li class="fragment">Share the <a href="http://www.arcgis.com/apps/webappviewer/index.html?id=1606bfad51a34a99a5d11d8016bd78ae&amp;extent=-13669360.545%2C5682909.4098%2C-13595980.9978%2C5723803.2199%2C102100">Portland reported potholes dataset</a>, along with documentation.</li>
-<li class="fragment">Includes, <code>plot_holes()</code>, a function that plots the location of the potholes along with their status.</li>
-<li class="fragment">Working copy can be found at <a href="https://github.com/Reed-Data-Science/pdxHoles">https://github.com/Reed-Data-Science/pdxHoles</a></li>
-</ul>
-<p><br></p>
-<p><br></p>
+<li>Provides a useful structure for organizing your work:
 <ul>
-<li class="fragment"><strong>Other questions so far?</strong></li>
+<li><code>R</code> folder: Code</li>
+<li><code>tests</code> folder: Testing functions</li>
+<li><code>data-raw</code> folder: Wrangling data</li>
+<li><code>data</code> folder: Storing data</li>
+</ul></li>
+<li>Lots of helper functions in other packages to automate parts of the process.</li>
 </ul>
 </section>
 <section class="slide level2">
 
+<h4 id="our-package-pdxholes">Ou<code>R</code> Package: <code>pdxHoles</code></h4>
+<ul>
+<li class="fragment">Share the <a href="http://www.arcgis.com/apps/webappviewer/index.html?id=1606bfad51a34a99a5d11d8016bd78ae&amp;extent=-13669360.545%2C5682909.4098%2C-13595980.9978%2C5723803.2199%2C102100">Portland reported potholes dataset</a>, along with documentation.</li>
+<li class="fragment">Includes, <code>plot_holes()</code>, a function that plots the location of the potholes along with their status.</li>
+<li class="fragment">Working copy can be found at <a href="https://github.com/stat-241-f26/pdxHoles">https://github.com/stat-241-f26/pdxHoles</a></li>
+</ul>
+<div class="columns">
+<div class="fragment column" style="width:65%;">
+<p><strong>Most Common Confusion When Moving from Scripts/R Markdowns to Package Writing</strong></p>
+<ul>
+<li>Requires new ways of working with functions in other packages.
+<ul>
+<li><code>DESCRIPTION</code> file to declare dependencies.</li>
+<li>Use <code>package_name::function_name()</code>.</li>
+<li>Can’t use <code>library(package_name)</code>.</li>
+<li>Want to avoid unnecessary dependencies.</li>
+</ul></li>
+</ul>
+</div><div class="column fragment" style="width:35%;">
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><strong>Other questions so far?</strong></p>
+</div></div>
 </section>
+<section>
+<section id="lets-go-through-some-of-the-important-components-of-the-package-more-slowly-now." class="title-slide slide level1 center">
+<h1>Let’s go through some of the important components of the package more slowly now.</h1>
+
+</section>
+<section class="slide level2">
+
+<h3 id="package-states">Package States</h3>
+<h4 id="five-states">Five states:</h4>
+<div class="columns">
+<div class="column">
+<div class="fragment">
+<ul>
+<li><strong>Source</strong>
+<ul>
+<li>Directory of files with a specific structure</li>
+<li>State of <a href="https://github.com/stat-241-f26/pdxHoles"><code>pdxHoles</code> on GitHub</a></li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><strong>Bundled</strong>
+<ul>
+<li>Compressed into a single file “source tarball” (<code>.tar.gz</code>)</li>
+<li>Available for CRAN packages: <a href="https://cran.r-project.org/web/packages/forcats/index.html">https://cran.r-project.org/web/packages/forcats/index.html</a></li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column">
+<div class="fragment">
+<ul>
+<li><strong>Binary</strong>
+<ul>
+<li>For distribution and handled by CRAN</li>
+<li>Are platform specific (Note: CRAN doesn’t compile Linux binaries. Why?)</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><strong>Installed</strong>
+<ul>
+<li><code>install.packages()</code></li>
+<li><code>devtools::install_github()</code></li>
+<li><code>devtools::install()</code></li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><strong>In-memory</strong>
+<ul>
+<li><code>library()</code></li>
+</ul></li>
+</ul>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="ignoring-files-in-the-build">Ignoring Files in the Build</h3>
+<div class="fragment">
+<ul>
+<li><code>.Rbuildignore</code>
+<ul>
+<li>To add to the file: <code>usethis::use_build_ignore()</code></li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>What to add to <code>.Rbuildignore</code>
+<ul>
+<li>Files that help generate contents programmatically
+<ul>
+<li>Ex: <code>DATASET.R</code></li>
+</ul></li>
+<li>Files that help with the package development that aren’t standard (by CRAN terms)
+<ul>
+<li>Ex: <code>pkgdown</code> files</li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="the-package-name">The Package Name</h3>
+<p><strong>Hard Rules</strong>:</p>
+<ol type="1">
+<li class="fragment"><p>The name can only consist of letters, numbers, and periods.</p>
+<ul>
+<li class="fragment">No <code>_</code> allowed!</li>
+<li class="fragment">But don’t use periods.</li>
+</ul></li>
+<li class="fragment"><p>It must start with a letter.</p></li>
+<li class="fragment"><p>It cannot end with a period.</p></li>
+</ol>
+</section>
+<section class="slide level2">
+
+<h3 id="the-package-name-1">The Package Name</h3>
+<p><strong>Other Guidelines</strong></p>
+<ul>
+<li class="fragment">Pick a unique name.</li>
+<li class="fragment">Check if it is already in use.</li>
+</ul>
+<div class="fragment">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>available<span class="sc">::</span><span class="fu">available</span>(<span class="st">"pdxHoles"</span>, <span class="at">browse =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>── pdxHoles ────────────────────────────────────────────────────────────────────
+Name valid: ✔
+Available on CRAN: ✔ 
+Available on Bioconductor: ✔
+Available on GitHub:  ✖ 
+Abbreviations: http://www.abbreviations.com/pdx
+Wikipedia: https://en.wikipedia.org/wiki/pdx
+Wiktionary: https://en.wiktionary.org/wiki/pdx
+Sentiment:???
+Abbreviations: http://www.abbreviations.com/Holes
+Wikipedia: https://en.wikipedia.org/wiki/Holes
+Wiktionary: https://en.wiktionary.org/wiki/Holes
+Sentiment:???
+Abbreviations: http://www.abbreviations.com/pdxH
+Wikipedia: https://en.wikipedia.org/wiki/pdxH
+Wiktionary: https://en.wiktionary.org/wiki/pdxH
+Sentiment:???
+Abbreviations: http://www.abbreviations.com/oles
+Wikipedia: https://en.wikipedia.org/wiki/oles
+Wiktionary: https://en.wiktionary.org/wiki/oles
+Sentiment:???
+Abbreviations: http://www.abbreviations.com/pdxHoles
+Wikipedia: https://en.wikipedia.org/wiki/pdxHoles
+Wiktionary: https://en.wiktionary.org/wiki/pdxHoles
+Sentiment:???</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="the-package-name-2">The Package Name</h3>
+<p><strong>Other Guidelines</strong></p>
+<div class="fragment">
+<ul>
+<li>Ask for suggestions (but maybe not from <code>available</code>):</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>available<span class="sc">::</span><span class="fu">suggest</span>(<span class="st">"Potholes in Portland, OR"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>portlandr</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>available<span class="sc">::</span><span class="fu">suggest</span>(<span class="st">"Potholes Portland"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>potholesr</code></pre>
+</div>
+</div>
+</div>
+<p><br></p>
+<ul>
+<li class="fragment">Sometimes, you decide you want to re-name your <code>R</code> package. Check out Nick Tierney’s <a href="https://www.njtierney.com/post/2017/10/27/change-pkg-name/">blog post</a> on finding all the places in the package where the name will need to be updated.</li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="the-package-name-3">The Package Name</h3>
+<p><strong>Other Guidelines</strong></p>
+<div class="columns">
+<div class="column">
+<div class="fragment">
+<ul>
+<li>Avoid using both upper and lower case for readability.
+<ul>
+<li>If choosing between <code>GGLM</code> and <code>gglm</code>, go lower-case.</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Find a name that rolls off the tongue.
+<ul>
+<li><code>purrr</code></li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Don’t include a version number:
+<ul>
+<li><code>ggplot2</code></li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column">
+<div class="fragment">
+<ul>
+<li>Capture the goal of the package in the name:
+<ul>
+<li><code>forcats</code> is an anagram of factors, which we use for categorical data.</li>
+<li><code>lubridate</code> makes dates and times easier.</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Maybe tack on an <code>r</code>.
+<ul>
+<li><code>stringr</code></li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Include a hint if your package provides extensions to an existing package or follows a certain philosophy.
+<ul>
+<li><code>gglm</code></li>
+<li><code>tidytext</code></li>
+</ul></li>
+</ul>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="description">DESCRIPTION</h3>
+<ul>
+<li class="fragment">Provides overall metadata about your package.</li>
+<li class="fragment">If a folder has a <code>DESCRIPTION</code> file, then RStudio assumes it is a package (and so gives you a <code>Build</code> pane).</li>
+</ul>
+<div class="fragment">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>Package<span class="sc">:</span> Insert the package name</span>
+<span id="cb7-2"><a aria-label="2"></a>Title<span class="sc">:</span> What the Package <span class="fu">Does</span> (One Line, Title Case)</span>
+<span id="cb7-3"><a aria-label="3"></a>Description<span class="sc">:</span> One paragraph. If your description spans multiple lines, each line must be no more</span>
+<span id="cb7-4"><a aria-label="4"></a>      than <span class="dv">80</span> characters wide. Indent subsequent lines with <span class="dv">4</span> spaces.</span>
+<span id="cb7-5"><a aria-label="5"></a>Authors<span class="sc">@</span>R<span class="sc">:</span> <span class="fu">c</span>(</span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="fu">person</span>(<span class="st">"First"</span>, <span class="st">"Last"</span>, , <span class="st">"first.last@example.com"</span>, <span class="at">role =</span> <span class="fu">c</span>(<span class="st">"aut"</span>, <span class="st">"cre"</span>)),</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="fu">person</span>(<span class="st">"First"</span>, <span class="st">"Last"</span>, , <span class="st">"first.last@example.com"</span>, <span class="at">role =</span> <span class="st">"aut"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="fragment">
+<ul>
+<li><code>cre</code> = maintainer</li>
+<li><code>aut</code> = an author</li>
+<li><code>ctb</code> = contributors</li>
+<li><code>cph</code> = copyright holders</li>
+<li><code>fnd</code> = funder</li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="description-license">DESCRIPTION – <code>License</code></h3>
+<ul>
+<li class="fragment"><code>License</code> is a required field and must be given in a standard form.</li>
+<li class="fragment">If you don’t have a license, no one is allowed to copy your code with your permission.</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Make sure your license:
+<ul>
+<li>Declares how you want your code to be used.</li>
+<li>Respects the license of code and data that your package uses.</li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="description-license-1">DESCRIPTION – <code>License</code></h3>
+<p><strong>General categories</strong>:</p>
+<ul>
+<li class="fragment"><strong>Permissive</strong>: code can be freely copied, modified, and published but the license must be preserved.
+<ul>
+<li class="fragment">EX: <code>usethis::use_mit_license()</code></li>
+</ul></li>
+<li class="fragment"><strong>Copyleft</strong>: code can be freely copied and modified but if then published, it must use the same license as the original code.
+<ul>
+<li class="fragment">EX: <code>usethis::use_gpl_license()</code></li>
+</ul></li>
+<li class="fragment"><strong>Data</strong>: provide data with minimal restrictions
+<ul>
+<li class="fragment">EX: <code>usethis::use_cc0_license()</code></li>
+</ul></li>
+<li class="fragment"><strong>Data with attribution</strong>: provide data but require attribution
+<ul>
+<li class="fragment">EX: <code>usethis::use_ccby_license()</code></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="description-1">DESCRIPTION</h3>
+<ul>
+<li class="fragment"><code>Imports</code>: List all the packages that your package depends on.</li>
+<li class="fragment"><code>Suggests</code>: List all packages that are needed for development tasks or for optional functionality.</li>
+<li class="fragment"><code>Version</code>: Communicate where your package is in its lifecycle</li>
+<li class="fragment"><code>LazyData: true</code>: Makes data more immediately available.</li>
+<li class="fragment">Provides most of the information displayed on a package’s CRAN page: <a href="https://cran.r-project.org/web/packages/forcats/index.html">https://cran.r-project.org/web/packages/forcats/index.html</a></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="namespace">NAMESPACE</h3>
+<ul>
+<li class="fragment">You won’t edit this directly.</li>
+<li class="fragment">Specifies the functions your package makes available to the user.
+<ul>
+<li class="fragment"><code>export(plot_holes)</code></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-rd-files">Documentation – Rd Files</h3>
+<div class="fragment">
+<ul>
+<li><code>.Rd</code> stands for R documentation
+<ul>
+<li>Syntax based loosely on LaTeX</li>
+<li>Don’t edit directly.</li>
+<li>Instead add <code>roxygen2</code> comments above the code for each function.</li>
+</ul></li>
+</ul>
+</div>
+<p><br></p>
+<div class="fragment">
+<p><strong>Workflow</strong>:</p>
+<ul>
+<li>Add <code>roxygen2</code> comments to your <code>.R</code> scripts.</li>
+<li>Run <code>devtools::document()</code> to create/update the <code>.Rd</code> files.</li>
+<li>Preview the document with <code>?function_name</code> (after running <code>devtools:load_all()</code>).</li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-rd-files-1">Documentation – Rd Files</h3>
+<div class="columns">
+<div class="column" style="width:35%;">
+<p><strong>Language</strong>:</p>
+<ul>
+<li class="fragment"><strong>Block</strong>: The <code>roxygen2</code> comments above a function.</li>
+<li class="fragment"><strong>Tag</strong>:
+<ul>
+<li class="fragment"><code>@tagName tagValue</code></li>
+</ul></li>
+<li class="fragment"><strong>Introduction</strong>: Text before the first <strong>tag</strong>.</li>
+<li class="fragment"><strong>Description</strong>: Next paragraph</li>
+</ul>
+</div><div class="column" style="width:65%;">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co">#' Plot the potholes reported in Portland, Oregon</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co">#' A really nice description of the function functionality.</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="co">#' @param colors A character vector of length 3 that indicates the color of </span></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co">#' "Closed", "In Progress", and "Open" potholes, respectively.</span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="co">#' @param alpha A numeric value between 0 and 1 that indicates the transparency</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="co">#' of the points.</span></span>
+<span id="cb8-9"><a aria-label="9"></a><span class="co">#'</span></span>
+<span id="cb8-10"><a aria-label="10"></a><span class="co">#' @details The argument `alpha` takes value 0 for fully transparent points.</span></span>
+<span id="cb8-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb8-12"><a aria-label="12"></a><span class="co">#' @returns A `ggplot` of the potholes in Portland, colored by status.</span></span>
+<span id="cb8-13"><a aria-label="13"></a><span class="co">#'</span></span>
+<span id="cb8-14"><a aria-label="14"></a><span class="co">#' @examples</span></span>
+<span id="cb8-15"><a aria-label="15"></a><span class="co">#' # example code</span></span>
+<span id="cb8-16"><a aria-label="16"></a><span class="co">#' plot_holes()</span></span>
+<span id="cb8-17"><a aria-label="17"></a><span class="co">#' </span></span>
+<span id="cb8-18"><a aria-label="18"></a><span class="co">#'</span></span>
+<span id="cb8-19"><a aria-label="19"></a><span class="co">#' @export</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-rd-files-2">Documentation – Rd Files</h3>
+<div class="columns">
+<div class="column" style="width:35%;">
+<div class="fragment">
+<ul>
+<li><code>@param</code>: Succinct summary of the allowed inputs and what the parameter does.
+<ul>
+<li>Most important component of the function documentation</li>
+<li>Provide defaults.</li>
+<li>If there is a fixed set of values, list them.</li>
+</ul></li>
+</ul>
+</div>
+<ul>
+<li class="fragment"><code>@inheritParams</code>: Allows you to inherit argument documentation from another function.</li>
+</ul>
+</div><div class="column" style="width:65%;">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co">#' Plot the potholes reported in Portland, Oregon</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="co">#' A really nice description of the function functionality.</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="co">#' @param colors A character vector of length 3 that indicates the color of </span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="co">#' "Closed", "In Progress", and "Open" potholes, respectively.</span></span>
+<span id="cb9-7"><a aria-label="7"></a><span class="co">#' @param alpha A numeric value between 0 and 1 that indicates the transparency</span></span>
+<span id="cb9-8"><a aria-label="8"></a><span class="co">#' of the points.</span></span>
+<span id="cb9-9"><a aria-label="9"></a><span class="co">#'</span></span>
+<span id="cb9-10"><a aria-label="10"></a><span class="co">#' @details The argument `alpha` takes value 0 for fully transparent points.</span></span>
+<span id="cb9-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb9-12"><a aria-label="12"></a><span class="co">#' @returns A `ggplot` of the potholes in Portland, colored by status.</span></span>
+<span id="cb9-13"><a aria-label="13"></a><span class="co">#'</span></span>
+<span id="cb9-14"><a aria-label="14"></a><span class="co">#' @examples</span></span>
+<span id="cb9-15"><a aria-label="15"></a><span class="co">#' # example code</span></span>
+<span id="cb9-16"><a aria-label="16"></a><span class="co">#' plot_holes()</span></span>
+<span id="cb9-17"><a aria-label="17"></a><span class="co">#' </span></span>
+<span id="cb9-18"><a aria-label="18"></a><span class="co">#'</span></span>
+<span id="cb9-19"><a aria-label="19"></a><span class="co">#' @export</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-rd-files-3">Documentation – Rd Files</h3>
+<div class="columns">
+<div class="column" style="width:35%;">
+<ul>
+<li class="fragment"><p><code>@details</code>: Provides a place to put more niche specifics about the parameter inputs or the function itself.</p></li>
+<li class="fragment"><p><code>@returns</code>: Describe the output object (possibly even its dimensions)</p></li>
+<li class="fragment"><p><code>@examples</code>: Showcase the most important features with self-contained code.</p></li>
+</ul>
+</div><div class="column" style="width:65%;">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co">#' Plot the potholes reported in Portland, Oregon</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="co">#' A really nice description of the function functionality.</span></span>
+<span id="cb10-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb10-5"><a aria-label="5"></a><span class="co">#' @param colors A character vector of length 3 that indicates the color of </span></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="co">#' "Closed", "In Progress", and "Open" potholes, respectively.</span></span>
+<span id="cb10-7"><a aria-label="7"></a><span class="co">#' @param alpha A numeric value between 0 and 1 that indicates the transparency</span></span>
+<span id="cb10-8"><a aria-label="8"></a><span class="co">#' of the points.</span></span>
+<span id="cb10-9"><a aria-label="9"></a><span class="co">#'</span></span>
+<span id="cb10-10"><a aria-label="10"></a><span class="co">#' @details The argument `alpha` takes value 0 for fully transparent points.</span></span>
+<span id="cb10-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb10-12"><a aria-label="12"></a><span class="co">#' @returns A `ggplot` of the potholes in Portland, colored by status.</span></span>
+<span id="cb10-13"><a aria-label="13"></a><span class="co">#'</span></span>
+<span id="cb10-14"><a aria-label="14"></a><span class="co">#' @examples</span></span>
+<span id="cb10-15"><a aria-label="15"></a><span class="co">#' # example code</span></span>
+<span id="cb10-16"><a aria-label="16"></a><span class="co">#' plot_holes()</span></span>
+<span id="cb10-17"><a aria-label="17"></a><span class="co">#' </span></span>
+<span id="cb10-18"><a aria-label="18"></a><span class="co">#'</span></span>
+<span id="cb10-19"><a aria-label="19"></a><span class="co">#' @export</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-rd-files-4">Documentation – Rd Files</h3>
+<p>For data files:</p>
+<ul>
+<li class="fragment"><code>@format</code> gives an overview of the dataset.
+<ul>
+<li class="fragment">Describe each variable.
+<ul>
+<li class="fragment">Include units when it makes sense.</li>
+<li class="fragment">Include possibly categories for categorical variables with only a few categories.</li>
+</ul></li>
+</ul></li>
+<li class="fragment"><code>@source</code> provides details on where you got the data, often a URL.</li>
+<li class="fragment">Never <code>@export</code> a data set.</li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-the-readme">Documentation – The Readme</h3>
+<ul>
+<li class="fragment"><p>Why should I use this package?</p></li>
+<li class="fragment"><p>How do I access the package?</p></li>
+<li class="fragment"><p>How do I use the package?</p></li>
+<li class="fragment"><p>Let’s look at some excellent Readmes:</p>
+<ul>
+<li class="fragment"><a href="https://github.com/allisonhorst/palmerpenguins"><code>palmerpenguins</code></a></li>
+<li class="fragment"><a href="https://github.com/tidyverse/stringr"><code>stringr</code></a></li>
+<li class="fragment"><a href="https://github.com/thomasp85/gganimate"><code>gganimate</code></a></li>
+</ul></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="documentation-the-readme-1">Documentation – The Readme</h3>
+<ul>
+<li class="fragment">To get started, run <code>usethis::use_readme_rmd()</code>.</li>
+</ul>
+<div class="fragment">
+<p><strong>Workflow</strong>:</p>
+</div>
+<ul>
+<li class="fragment">Edit the <code>README.Rmd</code>, not the <code>README.md</code> file so that you can include <code>R</code> chunks.</li>
+<li class="fragment">To update the <code>README.md</code>, run <code>devtools::build_readme()</code>.</li>
+<li class="fragment">Commit and push changes so that the Readme (landing page) of your package on GitHub is up-to-date!</li>
+</ul>
+</section></section>
 <section>
 <section id="testing" class="title-slide slide level1 center">
 <h1>Testing</h1>
@@ -260,18 +785,18 @@
 <h3 id="testing-informally">Testing – Informally</h3>
 <p><strong>Return to our first function</strong>:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>coef_of_var <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">na.rm =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="dv">0</span>){</span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.numeric</span>(x))</span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="fu">sd</span>(x, <span class="at">na.rm =</span> na.rm) <span class="sc">/</span> <span class="fu">mean</span>(x, <span class="at">na.rm =</span> na.rm, <span class="at">trim =</span> trim)</span>
-<span id="cb1-4"><a aria-label="4"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>coef_of_var <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">na.rm =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="dv">0</span>){</span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.numeric</span>(x))</span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="fu">sd</span>(x, <span class="at">na.rm =</span> na.rm) <span class="sc">/</span> <span class="fu">mean</span>(x, <span class="at">na.rm =</span> na.rm, <span class="at">trim =</span> trim)</span>
+<span id="cb11-4"><a aria-label="4"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="fragment">
 <p>Ran so many tests!</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="at">n =</span> <span class="dv">10000</span>, <span class="at">mean =</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="at">n =</span> <span class="dv">10000</span>, <span class="at">mean =</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 3.997793</code></pre>
+<pre><code>[1] 3.862547</code></pre>
 </div>
 </div>
 </div>
@@ -281,14 +806,14 @@
 <h3 id="testing-informally-1">Testing – Informally</h3>
 <p>Ran so many tests!</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(pdxTrees)</span>
-<span id="cb4-2"><a aria-label="2"></a>pdxTrees <span class="ot">&lt;-</span> <span class="fu">get_pdxTrees_parks</span>()</span>
-<span id="cb4-3"><a aria-label="3"></a>DBH_new <span class="ot">&lt;-</span> <span class="fu">c</span>(pdxTrees<span class="sc">$</span>DBH, <span class="cn">Inf</span>)</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="fu">coef_of_var</span>(DBH_new)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">library</span>(pdxTrees)</span>
+<span id="cb14-2"><a aria-label="2"></a>pdxTrees <span class="ot">&lt;-</span> <span class="fu">get_pdxTrees_parks</span>()</span>
+<span id="cb14-3"><a aria-label="3"></a>DBH_new <span class="ot">&lt;-</span> <span class="fu">c</span>(pdxTrees<span class="sc">$</span>DBH, <span class="cn">Inf</span>)</span>
+<span id="cb14-4"><a aria-label="4"></a><span class="fu">coef_of_var</span>(DBH_new)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NaN</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(pdxTrees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(pdxTrees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `coef_of_var()`:
 ! is.numeric(x) is not TRUE</code></pre>
@@ -300,12 +825,12 @@
 <h3 id="testing-informally-2">Testing – Informally</h3>
 <p>Ran so many tests!</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(pdxTrees<span class="sc">$</span>Condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(pdxTrees<span class="sc">$</span>Condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `coef_of_var()`:
 ! is.numeric(x) is not TRUE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">coef_of_var</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `coef_of_var()`:
 ! is.numeric(x) is not TRUE</code></pre>
@@ -361,7 +886,7 @@
 <li>Within your package RStudio Project, run the following to get started:</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_testthat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_testthat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="fragment">
@@ -369,8 +894,8 @@
 <li>Modifies your <code>DESCRIPTION</code> file:</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>Suggests<span class="sc">:</span> <span class="fu">testthat</span> (<span class="sc">&gt;=</span> <span class="dv">3</span>.<span class="fl">0.0</span>)</span>
-<span id="cb13-2"><a aria-label="2"></a>Config<span class="sc">/</span>testthat<span class="sc">/</span>edition<span class="sc">:</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>Suggests<span class="sc">:</span> <span class="fu">testthat</span> (<span class="sc">&gt;=</span> <span class="dv">3</span>.<span class="fl">0.0</span>)</span>
+<span id="cb23-2"><a aria-label="2"></a>Config<span class="sc">/</span>testthat<span class="sc">/</span>edition<span class="sc">:</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <ul>
@@ -389,7 +914,7 @@
 </ul></li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_test</span>(<span class="st">"plot_holes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_test</span>(<span class="st">"plot_holes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <ul>
@@ -409,20 +934,20 @@
 
 <h3 id="test-file-structure-1">Test File Structure</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">library</span>(testthat)</span>
-<span id="cb15-2"><a aria-label="2"></a><span class="fu">test_that</span>(<span class="st">"multiplication works"</span>, {</span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb15-4"><a aria-label="4"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">library</span>(testthat)</span>
+<span id="cb25-2"><a aria-label="2"></a><span class="fu">test_that</span>(<span class="st">"multiplication works"</span>, {</span>
+<span id="cb25-3"><a aria-label="3"></a>  <span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb25-4"><a aria-label="4"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Test passed with 1 success 🌈.</code></pre>
+<pre><code>Test passed with 1 success 🥳.</code></pre>
 </div>
 </div>
 <p><br></p>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">test_that</span>(<span class="st">"multiplication works"</span>, {</span>
-<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">5</span>)</span>
-<span id="cb17-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">test_that</span>(<span class="st">"multiplication works"</span>, {</span>
+<span id="cb27-2"><a aria-label="2"></a>  <span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">5</span>)</span>
+<span id="cb27-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>── Failure: multiplication works ───────────────────────────────────────────────
 Expected `2 * 2` to equal 5.
@@ -453,11 +978,11 @@ Differences:
 <div class="columns fragment">
 <div class="column" style="width:50%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! Expected `2 * 2` to equal 5.
@@ -492,8 +1017,8 @@ Differences:
 
 <h3 id="testing-equality">Testing Equality</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb23-2"><a aria-label="2"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.0000001</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb33-2"><a aria-label="2"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.0000001</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! Expected `2 * 2` to equal `4 + 1e-07`.
@@ -501,8 +1026,8 @@ Differences:
 1/1 mismatches
 [1] 4 - 4 == -1e-07</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.00000001</span>)</span>
-<span id="cb25-2"><a aria-label="2"></a><span class="fu">expect_identical</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.0000001</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.00000001</span>)</span>
+<span id="cb35-2"><a aria-label="2"></a><span class="fu">expect_identical</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.0000001</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! Expected `2 * 2` to be identical to `4 + 1e-07`.
@@ -510,8 +1035,8 @@ Differences:
 1/1 mismatches
 [1] 4 - 4 == -1e-07</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>L)</span>
-<span id="cb27-2"><a aria-label="2"></a><span class="fu">expect_identical</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>L)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>L)</span>
+<span id="cb37-2"><a aria-label="2"></a><span class="fu">expect_identical</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>L)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! Expected `2 * 2` to be identical to 4L.
@@ -525,10 +1050,10 @@ Objects equal but not identical</code></pre>
 <h3 id="testing-class">Testing Class</h3>
 <p>Check the class of your output:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">library</span>(pdxHoles)</span>
-<span id="cb29-2"><a aria-label="2"></a><span class="fu">test_that</span>(<span class="st">"check class"</span>, {</span>
-<span id="cb29-3"><a aria-label="3"></a>  <span class="fu">expect_s3_class</span>(<span class="fu">plot_holes</span>(), <span class="st">"data.frame"</span>)</span>
-<span id="cb29-4"><a aria-label="4"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">library</span>(pdxHoles)</span>
+<span id="cb39-2"><a aria-label="2"></a><span class="fu">test_that</span>(<span class="st">"check class"</span>, {</span>
+<span id="cb39-3"><a aria-label="3"></a>  <span class="fu">expect_s3_class</span>(<span class="fu">plot_holes</span>(), <span class="st">"data.frame"</span>)</span>
+<span id="cb39-4"><a aria-label="4"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>── Failure: check class ────────────────────────────────────────────────────────
 Expected `plot_holes()` to inherit from "data.frame".
@@ -542,11 +1067,11 @@ Actual class: "ggplot2::ggplot"/"ggplot"/"ggplot2::gg"/"S7_object"/"gg".</code><
 <p><br></p>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">test_that</span>(<span class="st">"check class"</span>, {</span>
-<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">expect_s3_class</span>(<span class="fu">plot_holes</span>(), <span class="st">"ggplot"</span>)</span>
-<span id="cb32-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="fu">test_that</span>(<span class="st">"check class"</span>, {</span>
+<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">expect_s3_class</span>(<span class="fu">plot_holes</span>(), <span class="st">"ggplot"</span>)</span>
+<span id="cb42-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Test passed with 1 success 😀.</code></pre>
+<pre><code>Test passed with 1 success 🎉.</code></pre>
 </div>
 </div>
 </div>
@@ -559,9 +1084,9 @@ Actual class: "ggplot2::ggplot"/"ggplot"/"ggplot2::gg"/"S7_object"/"gg".</code><
 </ul>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">test_that</span>(<span class="st">"errors when it should"</span>, {</span>
-<span id="cb34-2"><a aria-label="2"></a>  <span class="fu">expect_error</span>(<span class="fu">plot_holes</span>(<span class="at">colors =</span> <span class="fu">c</span>(<span class="st">"green"</span>, <span class="st">"red"</span>)))</span>
-<span id="cb34-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a><span class="fu">test_that</span>(<span class="st">"errors when it should"</span>, {</span>
+<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">expect_error</span>(<span class="fu">plot_holes</span>(<span class="at">colors =</span> <span class="fu">c</span>(<span class="st">"green"</span>, <span class="st">"red"</span>)))</span>
+<span id="cb44-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>── Failure: errors when it should ──────────────────────────────────────────────
 Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
@@ -594,16 +1119,16 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <h3 id="running-tests-three-options">Running Tests – Three Options</h3>
 <p><strong>Option 1</strong>: Refine a specific test</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="co"># Load the function</span></span>
-<span id="cb37-2"><a aria-label="2"></a>devtools<span class="sc">::</span><span class="fu">load_all</span>()</span>
-<span id="cb37-3"><a aria-label="3"></a></span>
-<span id="cb37-4"><a aria-label="4"></a><span class="co"># Write the body test</span></span>
-<span id="cb37-5"><a aria-label="5"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb37-6"><a aria-label="6"></a></span>
-<span id="cb37-7"><a aria-label="7"></a><span class="co"># Run the test</span></span>
-<span id="cb37-8"><a aria-label="8"></a><span class="fu">test_that</span>(<span class="st">"multiplication works"</span>, {</span>
-<span id="cb37-9"><a aria-label="9"></a>  <span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb37-10"><a aria-label="10"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a><span class="co"># Load the function</span></span>
+<span id="cb47-2"><a aria-label="2"></a>devtools<span class="sc">::</span><span class="fu">load_all</span>()</span>
+<span id="cb47-3"><a aria-label="3"></a></span>
+<span id="cb47-4"><a aria-label="4"></a><span class="co"># Write the body test</span></span>
+<span id="cb47-5"><a aria-label="5"></a><span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb47-6"><a aria-label="6"></a></span>
+<span id="cb47-7"><a aria-label="7"></a><span class="co"># Run the test</span></span>
+<span id="cb47-8"><a aria-label="8"></a><span class="fu">test_that</span>(<span class="st">"multiplication works"</span>, {</span>
+<span id="cb47-9"><a aria-label="9"></a>  <span class="fu">expect_equal</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb47-10"><a aria-label="10"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section class="slide level2">
@@ -611,21 +1136,18 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <h3 id="running-tests-three-options-1">Running Tests – Three Options</h3>
 <p><strong>Option 2</strong>: Run all tests on a function</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>testthat<span class="sc">::</span><span class="fu">test_file</span>(<span class="st">"tests/testthat/test-plot_holes.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>testthat<span class="sc">::</span><span class="fu">test_file</span>(<span class="st">"tests/testthat/test-plot_holes.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <p><strong>Option 3</strong>: Run all tests on all functions</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">test</span>()</span>
-<span id="cb39-2"><a aria-label="2"></a><span class="co"># OR</span></span>
-<span id="cb39-3"><a aria-label="3"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">test</span>()</span>
+<span id="cb49-2"><a aria-label="2"></a><span class="co"># OR</span></span>
+<span id="cb49-3"><a aria-label="3"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li class="fragment">Will error out if any of the tests don’t pass.</li>
 </ul>
-</section>
-<section class="slide level2">
-
 </section></section>
 <section>
 <section id="vignettes" class="title-slide slide level1 center">
@@ -635,7 +1157,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 </blockquote>
 <p><br></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">browseVignettes</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="fu">browseVignettes</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section class="slide level2">
@@ -643,7 +1165,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <h3 id="vignettes-set-up">Vignettes Set-up</h3>
 <p>To get started, run:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_vignette</span>(<span class="st">"pdxHoles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_vignette</span>(<span class="st">"pdxHoles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Which</p>
 <ul>
@@ -665,7 +1187,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <li>To render the vignette using a temporarily installed, development version of your package, run</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">build_rmd</span>(<span class="st">"vignettes/pdxHoles.Rmd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">build_rmd</span>(<span class="st">"vignettes/pdxHoles.Rmd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <ul>
@@ -682,7 +1204,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <li>To make the current state available locally with an install of the package:</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">install</span>(<span class="at">dependencies =</span> <span class="cn">TRUE</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">install</span>(<span class="at">dependencies =</span> <span class="cn">TRUE</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="fragment">
@@ -690,7 +1212,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <li>To get vignettes when installing a package from GitHub:</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="at">dependencies =</span> <span class="cn">TRUE</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="at">dependencies =</span> <span class="cn">TRUE</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="fragment">
@@ -698,7 +1220,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <li>Vignettes are always built when you submit to CRAN:</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">submit_cran</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">submit_cran</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -730,7 +1252,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <h3 id="create-the-site">Create the Site</h3>
 <p>Run:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_pkgdown</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_pkgdown</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li class="fragment">Creates <code>pkgdown.yml</code>: The configuration file for your package.</li>
@@ -743,7 +1265,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <h3 id="build-the-site">Build the Site</h3>
 <p>To create the site, run:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>pkgdown<span class="sc">::</span><span class="fu">build_site</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>pkgdown<span class="sc">::</span><span class="fu">build_site</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li class="fragment">The site is only as good as the documentation included in your package.
@@ -757,7 +1279,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <h3 id="deploy-the-site">Deploy the Site</h3>
 <p>To set it up so that your site can be published to a GitHub pages, run (just once):</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_pkgdown_github_pages</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_pkgdown_github_pages</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li class="fragment">Creates a branch in GitHub that will store the files for your website.</li>
@@ -849,7 +1371,7 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="img/gglm.gif" class="quarto-figure quarto-figure-center" style="width:50.0%"></p>
+<p><img data-src="https://raw.githubusercontent.com/graysonwhite/gglm/refs/heads/master/figs/gglm.webp" class="quarto-figure quarto-figure-center" style="width:40.0%"></p>
 </figure>
 </div>
 </div>
@@ -872,12 +1394,11 @@ Expected `plot_holes(colors = c("green", "red"))` to throw a error.</code></pre>
 </div>
 </div></div>
 </section>
-<section id="next-week" class="slide level2">
-<h2>Next week</h2>
+<section id="last-few-classes" class="slide level2">
+<h2>Last few classes…</h2>
 <ul>
-<li class="fragment"><p>The final week of classes… 😭</p></li>
-<li class="fragment"><p>Some project work time (Monday)</p></li>
-<li class="fragment"><p>Building your data science profile (Wednesday)</p></li>
+<li class="fragment"><p>Project work time (Wednesday)</p></li>
+<li class="fragment"><p>Building your data science profile (Monday)</p></li>
 </ul>
 
 

@@ -313,7 +313,7 @@ scheduled-docs:
         - 'For R packages reference: <a href="https://r-pkgs.org/"> R Packages, by Hadley Wickham and Jenny Bryan</a>'
     - week: 13
       days:
-        - topic: "R packages: testing and dissemination"
+        - topic: "R packages: documentation, testing, and dissemination"
           display-date: Monday, Nov 30
           date: 11/30/26
           docs:
@@ -338,9 +338,9 @@ scheduled-docs:
       #   - 'Some text'
     - week: Finals
       days:
-        - topic: "<p>Final Project Presentations</p> <p>All projects materials due at noon, presentations starting at 1pm.</p>"
-          display-date: TBD
-          date: 12/14/26
+        - topic: "<p>Final Project Presentations</p> <p>All projects materials due at 5pm, presentations starting at 6pm.</p>"
+          display-date: Tuesday, Dec 15
+          date: 12/15/26
           docs:
             # - type: Reading
             #   href: readings/readings_wk02mon.qmd
