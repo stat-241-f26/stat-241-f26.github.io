@@ -3770,7 +3770,7 @@
     "href": "slides/math241_wk13wed.html#example-us-forest-inventory-and-analysis-program",
     "title": "Stat 241",
     "section": "Example: US Forest Inventory and Analysis Program",
-    "text": "Example: US Forest Inventory and Analysis Program\n\n\n\n\n\nMission: “Make and keep current a comprehensive inventory and analysis of the present and prospective conditions of and requirements for the renewable resources of the forest and rangelands of the US.”\n\n\n\n\n\n\n\n   \n\nVery common now that any FIA work I do also includes a corresponding dashboard"
+    "text": "Example: US Forest Inventory and Analysis Program\n\n\n\n\n\nMission: “Make and keep current a comprehensive inventory and analysis of the present and prospective conditions of and requirements for the renewable resources of the forest and rangelands of the US.”\n\n\n\n\n\n\n\n\n   \n\nVery common now that any FIA work I do also includes a corresponding dashboard"
   },
   {
     "objectID": "slides/math241_wk13wed.html#goal-create-interactive-dashboards-with-shiny-for-project-1",

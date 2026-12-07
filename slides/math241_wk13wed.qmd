@@ -338,15 +338,17 @@ ggplotly(p)
 
 <br>
 
+::: {.fragment}
+
 :::: {.columns}
 
-::: {.column width="45%" .fragment}
+::: {.column width="45%"}
 
 ![](img/fia_dash.png)
 
 :::
 
-::: {.column width="55%"}
+::: {.column width="55%" .nonincremental}
 
 <br> <br> <br> <br>
 
@@ -355,6 +357,8 @@ ggplotly(p)
 :::
 
 ::::
+
+:::
 
 
 ------------------------------------------------------------------------
