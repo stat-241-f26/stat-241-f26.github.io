@@ -51,7 +51,7 @@ ggplot2::theme_update(text = ggplot2::element_text(size = 20))
 
 [Grayson White]{.custom-subtitle}
 
-[Stat 241 <br> Week 13 \| Fall 2026]{.custom-subtitle}
+[Stat 241 <br> Week 14 \| Fall 2026]{.custom-subtitle}
 :::
 :::::
 
@@ -64,9 +64,9 @@ ggplot2::theme_update(text = ggplot2::element_text(size = 20))
 
 - Project 2 reminders:
     - Final presentations will be during our final exam time slot. Make sure to get here on time! 
-    - We will not use the full 4 hours. 
+    - We will not use the full 2 hours. 
     
-- Next week:
+- Reading "week":
     - No official office hours, but **email me** if you'd like to find a time to meet about Project 2.
 
 
@@ -993,6 +993,6 @@ You have all brought me **so much joy** this semester.
 
 I can't wait to see what you come up with for Project 2!
 
-Enjoy your summer!
+Enjoy your winter break!
 
 
